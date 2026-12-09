@@ -3,170 +3,256 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ayça & Necati • Dostluk Oyunu</title>
-<meta name="description" content="Ayça'ya özel, Fil Necati'li bir dostluk oyunu.">
+<title>Fil Necati • Ayça İçin Bir Macera</title>
+<meta name="description" content="Fil Necati ile kedi canavarlarını yen ve Ayça’ya yazılan mektubu aç.">
 <style>
-:root{color-scheme:light;--ink:#302240;--muted:#655771;--grape:#6738ac;--pink:#ffbad5;--paper:#fffafd;--border:#e9d9f4}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 ui-rounded,'Trebuchet MS',system-ui,sans-serif;background:radial-gradient(ellipse at 0 0,#ebd8ff,transparent 62%),radial-gradient(ellipse at 100% 85%,#ffdfeb,transparent 60%),#faf0fa}
-button{font:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid #6a36ad;outline-offset:4px}
-.shell{max-width:1210px;padding:26px 40px 45px;margin:auto}
-header{display:flex;align-items:center;gap:10px;font-weight:900;color:#503176;letter-spacing:.08em;font-size:.87rem;text-transform:uppercase}
-.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:white;color:#9d4684;font-size:22px;box-shadow:0 3px 0 #dbc3ed}
-main{margin-top:30px;display:grid;grid-template-columns: .92fr 1.08fr;gap:42px;align-items:center}
-h1,h2,p{margin:0}
-h1{font:900 clamp(3.15rem,6vw,6.25rem)/.97 ui-rounded,'Trebuchet MS',sans-serif;letter-spacing:-.075em;margin:16px 0 18px}
-h1 em{font-style:normal;color:var(--grape)}
-.intro p{max-width:36ch;color:var(--muted);font-size:1.07rem}
-.tag{display:inline-block;background:#fff9ff;color:#603491;padding:5px 13px;border-radius:30px;font-size:.88rem;font-weight:800;border:1px solid var(--border)}
-.scene{position:relative;margin-top:24px;height:235px;isolation:isolate;overflow:hidden;border-radius:36px;background:radial-gradient(ellipse at 56% 30%,#f9eaff,#e5ceff 69%);border:1px solid #dbc0f2}
-.scene::before{content:"";position:absolute;width:310px;height:310px;border:1px dashed #b988e7;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);z-index:-1}
-.spark{position:absolute;font-size:31px;color:#935aca;line-height:1}
-.s1{left:13%;top:24%}.s2{right:11%;top:52%;color:#ad4f8b}.s3{right:21%;top:16%;font-size:21px}
-.elephant{position:absolute;left:50%;top:51%;width:210px;height:184px;transform:translate(-50%,-50%) rotate(-7deg)}
-.shadow{position:absolute;bottom:3px;left:33px;width:155px;height:19px;background:#a66cc7;opacity:.26;border-radius:50%;transform:rotate(7deg)}
-.ear{position:absolute;top:43px;width:72px;height:93px;background:#9a6acc;border:3px solid #613898;border-radius:48% 55% 48% 48%;box-shadow:inset 0 0 0 13px #ad87dc}
-.left{left:1px;transform:rotate(-21deg)}.right{right:1px;transform:rotate(21deg)}
-.face{position:absolute;left:47px;top:34px;width:116px;height:108px;border:3px solid #613898;border-radius:48% 48% 47% 46%;background:linear-gradient(140deg,#e0c7fa,#b58ee5 75%)}
-.eye{position:absolute;top:37px;width:10px;height:13px;border-radius:50%;background:#432863;box-shadow:inset -2px 2px #fff6ff}
-.e1{left:24px}.e2{right:24px}
-.blush{position:absolute;top:56px;width:17px;height:9px;border-radius:50%;background:#ef9ec8}
-.b1{left:12px}.b2{right:12px}
-.trunk{position:absolute;top:62px;left:43px;width:46px;height:52px;border-right:3px solid #613898;border-bottom:3px solid #613898;border-radius:8px 4px 32px 25px;background:#bc96e9;transform:rotate(15deg)}
-.heart{position:absolute;top:4px;left:130px;color:#b44887;font-size:38px;transform:rotate(21deg);text-shadow:2px 2px white}
-.game{background:var(--paper);border:1px solid white;border-radius:32px;box-shadow:0 18px 55px #70368b24,0 4px 0 #e7d5f2;padding:26px}
-h2{font-size:1.65rem;letter-spacing:-.04em;line-height:1.2}
-.game p{color:var(--muted);margin-top:6px}
-.stats{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0 14px}
-.stats span{background:#f2e8fa;border-radius:11px;padding:5px 11px;font-size:.91rem;color:#563777}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.card{border:1px solid #ceb2ed;color:#7645a6;border-radius:15px;aspect-ratio:1.24;background:radial-gradient(circle at 25% 10%,#fff8,#fff0 68%),#ead9f8;box-shadow:0 3px 0 #c6a8e3;font-size:clamp(1.4rem,3.3vw,2.35rem);line-height:1;transition:transform .16s,background .16s}
-.card:hover:not(:disabled){transform:translateY(-3px);background-color:#e2c8f8}
-.card.open{background:#fff1f9;border-color:#ecbbd8;box-shadow:0 3px 0 #e7b4d0}
-.card.matched{background:#e4f7e9;border-color:#abd8bb;box-shadow:0 3px 0 #aad4b8}
-.card:disabled{cursor:default;opacity:1}
-.footer{margin-top:17px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-#status{font-size:.9rem;margin:0}
-.reset{border:0;border-radius:12px;padding:9px 13px;background:#6738ac;color:white;font-weight:800;white-space:nowrap}
-.reset:hover{background:#502784}
-.finish{margin-top:16px;padding:13px 15px;background:#ffe7f3;border:1px solid #edbad8;border-radius:14px;color:#583450}
-.finish p{color:inherit}
-@media(max-width:820px){.shell{padding:18px 20px 29px}main{grid-template-columns:1fr;gap:22px;margin-top:22px}.scene{height:166px;margin-top:17px}.elephant{transform:translate(-50%,-50%) rotate(-7deg) scale(.77)}.game{padding:20px}.card{font-size:clamp(1.5rem,6vw,2.35rem);aspect-ratio:1.38}}
-@media(prefers-reduced-motion:reduce){.card{transition:none}}
+:root{color-scheme:dark;--cream:#fff3d1;--gold:#ffd576;--muted:#cec0e6;--pink:#ffadd5;--violet:#211432}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#392052,#180f29 67%);color:var(--cream);font:16px/1.5 'Trebuchet MS',system-ui,sans-serif;min-height:100vh}main{width:min(1120px,94%);margin:auto;padding:26px 0 32px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 20px;margin-bottom:18px}
+h1,h2,p{margin:0}h1,h2,.hud,.keys,.badge{font-family:Consolas,'Courier New',monospace}h1{font-size:clamp(1.65rem,4vw,3.3rem);line-height:1.05;letter-spacing:-.07em;text-shadow:3px 3px #674677}header p{color:var(--muted);margin-top:5px}.badge{font-weight:bold;border:2px solid #845c9f;background:#321c47;color:var(--pink);padding:5px 11px;box-shadow:3px 3px #140b22}
+.machine{border:3px solid #8e63b0;background:#241533;box-shadow:0 8px #10091c,0 18px 45px #09041285}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:5px 14px;flex-wrap:wrap;background:#311d44;padding:8px 13px;border-bottom:3px solid #8e63b0;font-weight:bold;color:var(--gold)}#life{color:var(--pink);letter-spacing:.2em}
+.screen{position:relative;background:#332354;overflow:hidden}canvas{display:block;width:100%;aspect-ratio: 2 / 1;image-rendering:pixelated}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#1d1026a8;padding:9px;overflow:auto}.overlay[hidden]{display:none}
+.panel{width:min(475px,100%);padding:clamp(10px,2.7vw,27px);text-align:center;background:#291934f5;border:3px solid #f4afca;box-shadow:5px 5px #140c24}
+.panel h2{color:var(--gold);font-size:clamp(1.25rem,4vw,2.5rem);line-height:1.05}.panel p{margin:8px 0 13px}.panel .letter{text-align:left}.panel button,.controls button{font:700 1rem Consolas,monospace;cursor:pointer;border:2px solid #fdd78a;background:#fcc76b;color:#321c38;padding:9px 14px;box-shadow:3px 3px #130a20}.panel button:hover,.controls button:hover{background:#ffe2a8}button:focus-visible{outline:3px solid white;outline-offset:3px}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 13px;flex-wrap:wrap;color:var(--muted)}.controls div{display:flex;gap:6px}.controls button{touch-action:none;padding:7px 12px}.keys{font-weight:bold}
+#hint{margin-top:14px;color:var(--muted);font-size:.92rem}
+@media(max-width:600px){main{padding-top:13px}canvas{aspect-ratio:auto}.controls .keys{display:none}.controls{flex-wrap:nowrap;padding:8px 7px}.controls button{padding:7px 9px}.overlay{background:#1d1026e8}.panel p{font-size:.86rem;margin:4px 0 8px}.panel button{padding:6px 10px}.hud{font-size:.81rem}}
 </style>
 </head>
-<body>
-<div class="shell">
-<header><span class="mark" aria-hidden="true">♥</span> Ayça &amp; Necati</header>
-<main>
-<section class="intro">
-<span class="tag">Ayça’ya özel</span>
-<h1>İyi ki varsın,<br><em>Ayça!</em></h1>
-<p>Yıllardır süren dostluğumuzun bir de fili var. Necati senin için kartların arasına küçük bir sürpriz sakladı.</p>
-<div class="scene" aria-hidden="true"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="elephant"><div class="shadow"></div><div class="ear left"></div><div class="ear right"></div><div class="face"><i class="eye e1"></i><i class="eye e2"></i><i class="blush b1"></i><i class="blush b2"></i><div class="trunk"></div></div><span class="heart">♥</span></div></div>
-</section>
-<section class="game" aria-labelledby="game-title">
-<h2 id="game-title">Necati’nin Hafıza Oyunu</h2>
-<p>İkişer kart aç. Altı çifti bulunca sürpriz açılır.</p>
-<div class="stats"><span>Hamle <strong id="moves">0</strong></span><span>Çift <strong id="pairs">0 / 6</strong></span></div>
-<div class="grid" id="board" aria-label="Hafıza kartları"></div>
-<div class="footer"><p id="status" role="status">Bir kart seç.</p><button class="reset" id="reset" type="button">Yeniden oyna</button></div>
-<div class="finish" id="finish" hidden><strong>Ayça’ya küçük bir not 💌</strong><p>Yıllar geçse de aynı fil esprisine hâlâ gülebilmek çok güzel. İyi ki en yakın arkadaşlarımdan birisin. Nice yıllara, nice Necati’lere!</p></div>
-</section>
-</main>
+<body><main>
+<header><div><h1>Fil Necati</h1><p>Ayça için bir macera</p></div><span class="badge">♥ Ayça’ya özel</span></header>
+<section class="machine" aria-label="Fil Necati platform oyunu">
+<div class="hud"><span id="stage"></span><span id="life" aria-label="Can"></span><span id="score"></span></div>
+<div class="screen">
+<canvas id="game" width="480" height="240" aria-label="Necati’nin piksel çizimli oyun alanı"></canvas>
+<div class="overlay" id="overlay"><div class="panel"><h2 id="heading"></h2><p id="message"></p><button id="action" type="button"></button></div></div>
 </div>
+<div class="controls">
+<div><button type="button" data-key="left" aria-label="Sola git">◀</button><button type="button" data-key="right" aria-label="Sağa git">▶</button></div>
+<span class="keys">A / D · Hareket　 W / Boşluk · Zıpla　 X · Vur</span>
+<div><button type="button" data-key="jump">Zıpla</button><button type="button" data-key="attack">Vur</button></div>
+</div>
+</section>
+<p id="hint">Kedi canavarlarını hortum darbesiyle yen. Üç bölümü geçince Ayça’nın mektubu açılır.</p>
+</main>
 <script>
-const symbols = [
-  ['🐘', 'Necati'], ['💜', 'Mor kalp'], ['🌼', 'Papatya'],
-  ['🧁', 'Kek'], ['☕', 'Kahve'], ['✨', 'Yıldızlar']
+const canvas = document.querySelector('#game');
+const ctx = canvas.getContext('2d');
+const hud = Object.fromEntries(['stage','life','score','overlay','heading','message','action'].map(id => [id,document.getElementById(id)]));
+const areas = [
+  {name:'Ay Işığı Ormanı', sky:'#4a3171', ridge:'#352558', land:'#382442', grass:'#94bb77', length:1050, cats:[245,465,720], ledges:[[355,169,75],[600,159,75]]},
+  {name:'Pembe Mağara', sky:'#70365e', ridge:'#54264e', land:'#462644', grass:'#dc88ac', length:1190, cats:[220,420,630,870], ledges:[[330,166,75],[540,150,74],[765,169,92]]},
+  {name:'Kedi Kalesi', sky:'#303963', ridge:'#25294c', land:'#29263e', grass:'#9fa9e1', length:1240, cats:[230,480,710,980], ledges:[[335,166,77],[550,151,84],[798,168,91]]}
 ];
-const board = document.querySelector('#board');
-const movesText = document.querySelector('#moves');
-const pairsText = document.querySelector('#pairs');
-const status = document.querySelector('#status');
-const finish = document.querySelector('#finish');
-let first, moves, pairs, timer;
+const held = new Set();
+const ground = 205;
+let phase, index, area, player, cats, particles, camera, defeated, lastTime, pendingJump, pendingAttack;
 
-function updateScore() {
-  movesText.textContent = moves;
-  pairsText.textContent = pairs + ' / ' + symbols.length;
+function box(color,x,y,w,h) {
+  ctx.fillStyle=color;
+  ctx.fillRect(Math.round(x),Math.round(y),w,h);
 }
-
-function cover(card) {
-  card.classList.remove('open');
-  card.textContent = '✦';
-  card.setAttribute('aria-label', card.dataset.position + '. kapalı kart');
+function sprite(x,y,scale,flip,paint) {
+  ctx.save();
+  ctx.translate(Math.round(x),Math.round(y));
+  ctx.scale(flip ? -scale : scale,scale);
+  paint();
+  ctx.restore();
 }
-
-function newGame() {
-  clearTimeout(timer);
-  timer = null;
-  first = null;
-  moves = 0;
-  pairs = 0;
-  finish.hidden = true;
-  status.textContent = 'Bir kart seç.';
-  updateScore();
-  const deck = [...symbols, ...symbols];
-  for (let i = deck.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [deck[i], deck[j]] = [deck[j], deck[i]];
-  }
-  board.replaceChildren();
-  deck.forEach(([emoji, name], index) => {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'card';
-    card.dataset.position = index + 1;
-    card.dataset.name = name;
-    cover(card);
-    card.addEventListener('click', () => flip(card, emoji, name));
-    board.append(card);
+function necati(x,y,scale,facing,step=0,attack=false) {
+  sprite(x,y,scale,facing<0,() => {
+    const ink='#29193a', purple='#a285d0', lilac='#c2a5e7', shade='#7953a8';
+    box(ink,-12,11,24,16); box('#79b54f',-10,12,20,12); box('#accd69',-8,13,14,2);
+    box('#456cae',-10,23,20,4); box(ink,-11,26+step,9,5); box(ink,3,26-step,9,5);
+    box('#527bbd',-9,26+step,6,3); box('#527bbd',4,26-step,6,3);
+    box(ink,-15,1,10,15); box(shade,-13,2,8,12); box('#ba8bd3',-12,4,5,8);
+    box(ink,-9,-5,18,21); box(ink,-6,-8,12,5);
+    box(purple,-8,-4,16,18); box(lilac,-5,-6,11,8); box(purple,-6,-1,14,15);
+    box('#fff7e8',-3,0,5,6); box('#fff7e8',4,0,5,6); box(ink,0,2,2,3); box(ink,7,2,2,3);
+    box('#f3a4c7',-6,7,5,2); box(ink,1,9,6,3); box('#fff7e8',2,9,4,1);
+    if(attack){box(ink,6,6,23,7);box(purple,6,7,22,5);box(lilac,9,7,17,2);}
+    else {box(ink,8,5,9,9);box(purple,8,6,8,7);box(lilac,13,9,4,3);box(shade,11,12,4,2);}
   });
 }
-
-function flip(card, emoji, name) {
-  if (timer !== null || card === first || card.disabled) return;
-  card.classList.add('open');
-  card.textContent = emoji;
-  card.setAttribute('aria-label', name);
-  if (!first) {
-    first = card;
-    status.textContent = name + ' açıldı. Bir kart daha seç.';
-    return;
-  }
-  const previous = first;
-  first = null;
-  moves++;
-  if (previous.dataset.name === name) {
-    pairs++;
-    for (const item of [previous, card]) {
-      item.classList.add('matched');
-      item.setAttribute('aria-label', name + ', eşleşti');
-      item.disabled = true;
-    }
-    finish.hidden = pairs !== symbols.length;
-    status.textContent = finish.hidden ? name + ' çifti bulundu!' : 'Tüm çiftleri buldun! 💜';
-    const nextCard = board.querySelector('button:not(:disabled)');
-    if (nextCard) nextCard.focus({preventScroll:true});
-    else document.querySelector('#reset').focus({preventScroll:true});
-  } else {
-    status.textContent = name + ' eşleşmedi. Kartlar kapanıyor.';
-    timer = setTimeout(() => {
-      cover(previous);
-      cover(card);
-      timer = null;
-      status.textContent = 'Yeni bir kart seç.';
-    }, 950);
-  }
-  updateScore();
+function cat(enemy) {
+  const s=enemy.boss ? 1.55 : 1;
+  sprite(enemy.x-camera,ground-20*s,s,enemy.dir<0,() => {
+    const fur=enemy.boss?'#d263a2':'#c76580';
+    box('#281728',-11,5,22,14);box(fur,-9,6,18,11);
+    box('#281728',-11,-1,22,13);box(fur,-9,0,18,10);
+    for(const px of [-10,5]){box('#281728',px,-7,5,8);box(fur,px+1,-5,3,6);}
+    box('#ffe28c',-6,2,4,3);box('#ffe28c',3,2,4,3);
+    box('#281728',-5,2,1,3);box('#281728',4,2,1,3);
+    box('#321a2d',-2,7,6,3);box('#fff3d1',-2,7,2,2);box('#fff3d1',2,7,2,2);
+    box('#281728',-10,17,7,3);box('#281728',4,17,7,3);
+    box(fur,-15,9,5,3);box(fur,-16,5,3,5);
+    if(enemy.boss){box('#4a284c',-12,-12,24,2);box('#ffcf73',-12,-12,24*enemy.hp/4,2);}
+  });
 }
-document.querySelector('#reset').addEventListener('click', () => {
-  newGame();
-  board.firstElementChild.focus({preventScroll:true});
+function loadArea(number) {
+  index=number; area=areas[index]; camera=0; particles=[];
+  player={x:59,y:ground-35,vy:0,facing:1,safe:0,swing:0,cooldown:0,hp:4,grounded:true,moving:false};
+  cats=area.cats.map((x,i)=>({x,home:x,dir:i%2 ? 1 : -1,boss:index===2&&i===3,hp:index===2&&i===3?4:1}));
+  held.clear(); pendingJump=false; pendingAttack=false;
+  updateHud();
+}
+function updateHud() {
+  hud.stage.textContent=(index+1)+'/3 · '+area.name;
+  hud.life.textContent='♥'.repeat(player.hp)+'♡'.repeat(4-player.hp);
+  hud.life.setAttribute('aria-label',player.hp+' / 4 can');
+  hud.score.textContent='Kediler '+defeated+'/11';
+}
+function show(title,message,label,callback,isLetter=false) {
+  hud.heading.textContent=title;
+  hud.message.textContent=message;
+  hud.message.classList.toggle('letter',isLetter);
+  hud.action.textContent=label;
+  hud.action.onclick=callback;
+  hud.overlay.hidden=false;
+}
+function play() {
+  defeated=0; loadArea(0); phase='play'; hud.overlay.hidden=true;
+}
+function retry() {
+  defeated=areas.slice(0,index).reduce((total,item)=>total+item.cats.length,0);
+  loadArea(index); phase='play'; hud.overlay.hidden=true;
+}
+function finishArea() {
+  if(index<areas.length-1){loadArea(index+1);return;}
+  phase='won';
+  show('Ayça’ya bir mektup','Ayça, Fil Necati’yi zaten çok seviyorum. Ne zaman görsem yüzüm gülüyor ama adını duyunca ilk aklıma sen geliyorsun. Yıllardır aynı fil esprisine birlikte gülebilmemiz, dostluğumuzda en sevdiğim küçük şeylerden biri. İyi ki en yakın arkadaşlarımdan birisin. Seni çok seviyorum, iyi ki varsın! 💜','Baştan oyna',play,true);
+}
+function burst(x,y) {
+  for(let i=0;i<13;i++) particles.push({x,y,dx:Math.cos(i*2.4)*(1+i%3),dy:Math.sin(i*2.4)*2-1,life:24+i%9,color:i%2?'#ffd576':'#ff9fcf'});
+}
+function update(dt) {
+  const dx=Number(held.has('right'))-Number(held.has('left'));
+  player.moving=dx!==0;
+  if(dx) player.facing=dx;
+  player.x=Math.max(17,Math.min(area.length-17,player.x+dx*2.8*dt));
+  if(pendingJump&&player.grounded){player.vy=-8.7;player.grounded=false;}
+  pendingJump=false;
+  if(pendingAttack&&player.cooldown<=0){
+    player.swing=13;player.cooldown=20;
+    for(const enemy of cats){
+      const distance=(enemy.x-player.x)*player.facing;
+      if(enemy.hp>0&&distance>=-9&&distance<(enemy.boss?68:59)&&player.y+35>ground-29){
+        enemy.hp--;
+        burst(enemy.x,ground-18);
+        if(!enemy.hp) defeated++;
+        else enemy.x+=player.facing*13;
+      }
+    }
+    updateHud();
+  }
+  pendingAttack=false;
+  player.swing-=dt;player.cooldown-=dt;player.safe-=dt;
+  const oldBottom=player.y+35;
+  player.vy+=.45*dt;player.y+=player.vy*dt;player.grounded=false;
+  if(player.vy>=0){
+    const surfaces=area.ledges.filter(([x,y,w])=>player.x>x-6&&player.x<x+w+6&&oldBottom<=y+.1).map(([,y])=>y);
+    const floor=Math.min(ground,...surfaces);
+    if(player.y+35>=floor){player.y=floor-35;player.vy=0;player.grounded=true;}
+  }
+  for(const enemy of cats){
+    if(!enemy.hp)continue;
+    const distance=player.x-enemy.x;
+    if(Math.abs(distance)<115&&Math.abs(distance)>4) enemy.dir=Math.sign(distance);
+    else if(enemy.x<enemy.home-44||enemy.x>enemy.home+44) enemy.dir=Math.sign(enemy.home-enemy.x);
+    enemy.x=Math.max(22,Math.min(area.length-24,enemy.x+enemy.dir*(enemy.boss?.91:.72)*dt));
+    if(player.safe<=0&&Math.abs(enemy.x-player.x)<(enemy.boss?22:17)&&player.y+35>ground-17){
+      player.hp--; player.safe=80; player.vy=-4;
+      player.x=Math.max(17,Math.min(area.length-17,player.x-enemy.dir*23));
+      updateHud();
+      if(!player.hp){phase='lost';show('Necati’nin canı bitti','Bölümün başından tekrar deneyebilirsin.','Bölümü tekrarla',retry);return;}
+    }
+  }
+  particles=particles.filter(p=>p.life>0);
+  for(const p of particles){p.x+=p.dx*dt;p.y+=p.dy*dt;p.dy+=.12*dt;p.life-=dt;}
+  camera=Math.max(0,Math.min(area.length-canvas.width,player.x-canvas.width*.38));
+  if(player.x>area.length-40&&!cats.some(enemy=>enemy.hp))finishArea();
+}
+function draw(time) {
+  const width=canvas.width;
+  box(area.sky,0,0,width,240);
+  for(let i=0;i<40;i++){
+    const x=((i*97-camera*.13)%width+width)%width;
+    box(i%5?'#c695d0':'#ffe5b3',x,9+(i*37)%130,i%5?1:2,i%5?1:2);
+  }
+  const moon=width*.69-camera*.06;
+  box('#f3adba',moon-24,34,48,44);box('#f3adba',moon-19,29,38,54);box('#ffd3c4',moon-15,31,23,44);
+  for(let i=0;i<16;i++){
+    const x=i*77-(camera*.35)%77-70,h=27+(i*19)%71;
+    box(area.ridge,x,ground-h,76,h);
+    box(area.ridge,x+9,ground-h-10,57,12);box(area.ridge,x+20,ground-h-17,36,8);
+  }
+  for(let i=0;i<22;i++){
+    const x=i*59-(camera*.68)%59-55, h=25+(i*13)%42;
+    box(area.land,x,ground-h,7,h);
+    box(area.land,x-8,ground-h+6,23,10);box(area.land,x-4,ground-h-6,15,18);
+  }
+  box(area.land,0,ground,width,35);box(area.grass,0,ground,width,4);
+  for(let x=-Math.round(camera%23);x<width;x+=23){
+    box(area.ridge,x,ground+10+(x%3),12,3);
+    box(area.grass,x+4,ground-2,3,2);
+  }
+  for(const [x,y,w] of area.ledges){
+    box(area.land,x-camera,y,w,8); box(area.grass,x-camera,y,w,3);
+  }
+  const door=area.length-33-camera;
+  box('#22172e',door-12,ground-38,24,38);
+  box(cats.some(e=>e.hp)?'#805275':'#ffe198',door-9,ground-34,18,34);
+  box(area.ridge,door-5,ground-29,10,29);
+  for(const enemy of cats)if(enemy.hp)cat(enemy);
+  for(const p of particles)box(p.color,p.x-camera,p.y,3,3);
+  if(player.safe<=0||Math.floor(player.safe/5)%2===0)
+    necati(player.x-camera,player.y+4,1,player.facing,player.moving?Math.round(Math.sin(time/65)*2):0,player.swing>0);
+  if(phase==='intro'){
+    box('#261734',22,100,78,82);
+    necati(59,125,1.55,1);
+  }
+  if(phase==='play'&&player.x>area.length-140){
+    ctx.fillStyle='#fff3d1';ctx.font='bold 10px monospace';ctx.textAlign='right';
+    ctx.fillText(cats.some(e=>e.hp)?'Çıkış kilitli: kedileri yen':'Çıkış açık!',width-10,17);
+  }
+}
+const binding={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'jump',w:'jump',' ':'jump',x:'attack'};
+function press(key) {
+  if(phase!=='play')return;
+  if(key==='jump')pendingJump=true;
+  if(key==='attack')pendingAttack=true;
+  held.add(key);
+}
+addEventListener('keydown',event=>{
+  const key=binding[event.key.toLowerCase()]||binding[event.key];
+  if(!key||phase!=='play')return;
+  event.preventDefault();
+  if(!event.repeat)press(key);
 });
-newGame();
+addEventListener('keyup',event=>held.delete(binding[event.key.toLowerCase()]||binding[event.key]));
+addEventListener('blur',()=>held.clear());
+document.querySelectorAll('[data-key]').forEach(button=>{
+  const key=button.dataset.key;
+  button.addEventListener('pointerdown',event=>{event.preventDefault();button.setPointerCapture(event.pointerId);press(key);});
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,()=>held.delete(key));
+  button.addEventListener('click',event=>{if(event.detail===0)press(key);});
+});
+function resize() {
+  canvas.width=matchMedia('(max-width:600px)').matches?320:480;
+}
+addEventListener('resize',resize);
+resize();defeated=0;loadArea(0);phase='intro';
+show('Necati’nin Macerası','Kedi canavarları Ayça’nın mektubunu sakladı. Necati’yle üç bölümü geç ve mektubu bul.','Maceraya başla',play);
+function frame(time) {
+  const dt=lastTime?Math.min((time-lastTime)/16.67,1.5):1;
+  lastTime=time;
+  if(phase==='play')update(dt);
+  draw(time);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 </script>
 </body>
 </html>
