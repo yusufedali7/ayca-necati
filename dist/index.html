@@ -19,6 +19,26 @@ h1,h2,p{margin:0}h1,h2,.hud,.keys,.badge{font-family:Consolas,'Courier New',mono
 .controls{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 13px;flex-wrap:wrap;color:var(--muted)}.controls div{display:flex;gap:6px}.controls button{touch-action:none;padding:7px 12px}.keys{font-weight:bold}
 #hint{margin-top:14px;color:var(--muted);font-size:.92rem}
 @media(max-width:600px){main{padding-top:13px}canvas{aspect-ratio:auto}.controls .keys{display:none}.controls{flex-wrap:nowrap;padding:8px 7px}.controls button{padding:7px 9px}.overlay{background:#1d1026e8}.panel p{font-size:.86rem;margin:4px 0 8px}.panel button{padding:6px 10px}.hud{font-size:.81rem}}
+.controls button {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.controls button.is-down {
+  background: #ffe2a8;
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+@media (max-width: 720px), (pointer: coarse) {
+  .controls { padding: 10px; gap: 8px; }
+  .controls .keys { display: none; }
+  .controls button { min-width: 48px; min-height: 54px; }
+}
+@media (max-width: 600px) {
+  .overlay { place-items: safe center; }
+}
 </style>
 </head>
 <body><main>
@@ -47,6 +67,9 @@ const areas = [
   {name:'Kedi Kalesi', sky:'#303963', ridge:'#25294c', land:'#29263e', grass:'#9fa9e1', length:1240, cats:[230,480,710,980], ledges:[[335,166,77],[550,151,84],[798,168,91]]}
 ];
 const held = new Set();
+const pointers = new Map();
+const controls = document.querySelector('.controls');
+const controlButtons = [...controls.querySelectorAll('[data-key]')];
 const ground = 205;
 let phase, index, area, player, cats, particles, camera, defeated, lastTime, pendingJump, pendingAttack;
 
@@ -95,7 +118,7 @@ function loadArea(number) {
   index=number; area=areas[index]; camera=0; particles=[];
   player={x:59,y:ground-35,vy:0,facing:1,safe:0,swing:0,cooldown:0,hp:4,grounded:true,moving:false};
   cats=area.cats.map((x,i)=>({x,home:x,dir:i%2 ? 1 : -1,boss:index===2&&i===3,hp:index===2&&i===3?4:1}));
-  held.clear(); pendingJump=false; pendingAttack=false;
+  clearInput();
   updateHud();
 }
 function updateHud() {
@@ -121,14 +144,14 @@ function retry() {
 }
 function finishArea() {
   if(index<areas.length-1){loadArea(index+1);return;}
-  phase='won';
-  show('Ayça’ya bir mektup','Ayça, Fil Necati’yi zaten çok seviyorum. Ne zaman görsem yüzüm gülüyor ama adını duyunca ilk aklıma sen geliyorsun. Yıllardır aynı fil esprisine birlikte gülebilmemiz, dostluğumuzda en sevdiğim küçük şeylerden biri. İyi ki en yakın arkadaşlarımdan birisin. Seni çok seviyorum, iyi ki varsın! 💜','Baştan oyna',play,true);
+  phase='won';clearInput();
+  show('İyi ki doğdun, Ayça!','Ayça, bunca yıldır hayatımda olman benim için çok kıymetli. Bazen tek bir bakışla neye güldüğümüzü anlamamız, bazen de en sıradan bir günü sohbetimizle güzelleştirmemiz… Seninle arkadaş olmayı en çok böyle anlarda seviyorum. Yeni yaşında içinden geçen güzel şeyler bir bir gerçek olsun. Daha anlatacak çok hikâyemiz, birlikte gülecek çok şeyimiz var. Seni çok seviyorum. İyi ki doğdun, iyi ki benim arkadaşımsın. 💜','Baştan oyna',play,true);
 }
 function burst(x,y) {
   for(let i=0;i<13;i++) particles.push({x,y,dx:Math.cos(i*2.4)*(1+i%3),dy:Math.sin(i*2.4)*2-1,life:24+i%9,color:i%2?'#ffd576':'#ff9fcf'});
 }
 function update(dt) {
-  const dx=Number(held.has('right'))-Number(held.has('left'));
+  const dx=Number(isHeld('right'))-Number(isHeld('left'));
   player.moving=dx!==0;
   if(dx) player.facing=dx;
   player.x=Math.max(17,Math.min(area.length-17,player.x+dx*2.8*dt));
@@ -166,7 +189,7 @@ function update(dt) {
       player.hp--; player.safe=80; player.vy=-4;
       player.x=Math.max(17,Math.min(area.length-17,player.x-enemy.dir*23));
       updateHud();
-      if(!player.hp){phase='lost';show('Necati’nin canı bitti','Bölümün başından tekrar deneyebilirsin.','Bölümü tekrarla',retry);return;}
+      if(!player.hp){phase='lost';clearInput();show('Necati’nin canı bitti','Bölümün başından tekrar deneyebilirsin.','Bölümü tekrarla',retry);return;}
     }
   }
   particles=particles.filter(p=>p.life>0);
@@ -219,26 +242,67 @@ function draw(time) {
   }
 }
 const binding={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'jump',w:'jump',' ':'jump',x:'attack'};
+function isHeld(key) {
+  return held.has(key) || [...pointers.values()].some(button => button.dataset.key === key);
+}
+function clearInput() {
+  held.clear();
+  pointers.clear();
+  for (const button of controlButtons) button.classList.remove('is-down');
+  pendingJump = false;
+  pendingAttack = false;
+}
 function press(key) {
   if(phase!=='play')return;
   if(key==='jump')pendingJump=true;
   if(key==='attack')pendingAttack=true;
-  held.add(key);
 }
 addEventListener('keydown',event=>{
   const key=binding[event.key.toLowerCase()]||binding[event.key];
   if(!key||phase!=='play')return;
   event.preventDefault();
-  if(!event.repeat)press(key);
+  if(!event.repeat){
+    held.add(key);
+    press(key);
+  }
 });
 addEventListener('keyup',event=>held.delete(binding[event.key.toLowerCase()]||binding[event.key]));
-addEventListener('blur',()=>held.clear());
-document.querySelectorAll('[data-key]').forEach(button=>{
-  const key=button.dataset.key;
-  button.addEventListener('pointerdown',event=>{event.preventDefault();button.setPointerCapture(event.pointerId);press(key);});
-  for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,()=>held.delete(key));
-  button.addEventListener('click',event=>{if(event.detail===0)press(key);});
+addEventListener('blur',clearInput);
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)clearInput();
 });
+for (const type of ['contextmenu', 'selectstart', 'dragstart']) {
+  controls.addEventListener(type, event => event.preventDefault());
+}
+controls.addEventListener('touchstart', event => {
+  if (event.target.closest('[data-key]') && event.cancelable) event.preventDefault();
+}, {passive: false});
+for (const button of controlButtons) {
+  const key = button.dataset.key;
+  button.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || phase !== 'play') return;
+    event.preventDefault();
+    button.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId, button);
+    button.classList.add('is-down');
+    press(key);
+  });
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    button.addEventListener(type, event => {
+      pointers.delete(event.pointerId);
+      if (![...pointers.values()].includes(button)) button.classList.remove('is-down');
+    });
+  }
+  button.addEventListener('click', event => {
+    if (event.detail !== 0 || phase !== 'play') return;
+    press(key);
+    if (key === 'left' || key === 'right') {
+      const sign = key === 'left' ? -1 : 1;
+      player.facing = sign;
+      player.x = Math.max(17, Math.min(area.length - 17, player.x + sign * 10));
+    }
+  });
+}
 function resize() {
   canvas.width=matchMedia('(max-width:600px)').matches?320:480;
 }
