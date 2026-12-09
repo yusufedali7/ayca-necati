@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ayça & Necati • Dostluk Oyunu</title>
+<meta name="description" content="Ayça'ya özel, Fil Necati'li bir dostluk oyunu.">
+<style>
+:root{color-scheme:light;--ink:#302240;--muted:#655771;--grape:#6738ac;--pink:#ffbad5;--paper:#fffafd;--border:#e9d9f4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 ui-rounded,'Trebuchet MS',system-ui,sans-serif;background:radial-gradient(ellipse at 0 0,#ebd8ff,transparent 62%),radial-gradient(ellipse at 100% 85%,#ffdfeb,transparent 60%),#faf0fa}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #6a36ad;outline-offset:4px}
+.shell{max-width:1210px;padding:26px 40px 45px;margin:auto}
+header{display:flex;align-items:center;gap:10px;font-weight:900;color:#503176;letter-spacing:.08em;font-size:.87rem;text-transform:uppercase}
+.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:white;color:#9d4684;font-size:22px;box-shadow:0 3px 0 #dbc3ed}
+main{margin-top:30px;display:grid;grid-template-columns: .92fr 1.08fr;gap:42px;align-items:center}
+h1,h2,p{margin:0}
+h1{font:900 clamp(3.15rem,6vw,6.25rem)/.97 ui-rounded,'Trebuchet MS',sans-serif;letter-spacing:-.075em;margin:16px 0 18px}
+h1 em{font-style:normal;color:var(--grape)}
+.intro p{max-width:36ch;color:var(--muted);font-size:1.07rem}
+.tag{display:inline-block;background:#fff9ff;color:#603491;padding:5px 13px;border-radius:30px;font-size:.88rem;font-weight:800;border:1px solid var(--border)}
+.scene{position:relative;margin-top:24px;height:235px;isolation:isolate;overflow:hidden;border-radius:36px;background:radial-gradient(ellipse at 56% 30%,#f9eaff,#e5ceff 69%);border:1px solid #dbc0f2}
+.scene::before{content:"";position:absolute;width:310px;height:310px;border:1px dashed #b988e7;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);z-index:-1}
+.spark{position:absolute;font-size:31px;color:#935aca;line-height:1}
+.s1{left:13%;top:24%}.s2{right:11%;top:52%;color:#ad4f8b}.s3{right:21%;top:16%;font-size:21px}
+.elephant{position:absolute;left:50%;top:51%;width:210px;height:184px;transform:translate(-50%,-50%) rotate(-7deg)}
+.shadow{position:absolute;bottom:3px;left:33px;width:155px;height:19px;background:#a66cc7;opacity:.26;border-radius:50%;transform:rotate(7deg)}
+.ear{position:absolute;top:43px;width:72px;height:93px;background:#9a6acc;border:3px solid #613898;border-radius:48% 55% 48% 48%;box-shadow:inset 0 0 0 13px #ad87dc}
+.left{left:1px;transform:rotate(-21deg)}.right{right:1px;transform:rotate(21deg)}
+.face{position:absolute;left:47px;top:34px;width:116px;height:108px;border:3px solid #613898;border-radius:48% 48% 47% 46%;background:linear-gradient(140deg,#e0c7fa,#b58ee5 75%)}
+.eye{position:absolute;top:37px;width:10px;height:13px;border-radius:50%;background:#432863;box-shadow:inset -2px 2px #fff6ff}
+.e1{left:24px}.e2{right:24px}
+.blush{position:absolute;top:56px;width:17px;height:9px;border-radius:50%;background:#ef9ec8}
+.b1{left:12px}.b2{right:12px}
+.trunk{position:absolute;top:62px;left:43px;width:46px;height:52px;border-right:3px solid #613898;border-bottom:3px solid #613898;border-radius:8px 4px 32px 25px;background:#bc96e9;transform:rotate(15deg)}
+.heart{position:absolute;top:4px;left:130px;color:#b44887;font-size:38px;transform:rotate(21deg);text-shadow:2px 2px white}
+.game{background:var(--paper);border:1px solid white;border-radius:32px;box-shadow:0 18px 55px #70368b24,0 4px 0 #e7d5f2;padding:26px}
+h2{font-size:1.65rem;letter-spacing:-.04em;line-height:1.2}
+.game p{color:var(--muted);margin-top:6px}
+.stats{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0 14px}
+.stats span{background:#f2e8fa;border-radius:11px;padding:5px 11px;font-size:.91rem;color:#563777}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.card{border:1px solid #ceb2ed;color:#7645a6;border-radius:15px;aspect-ratio:1.24;background:radial-gradient(circle at 25% 10%,#fff8,#fff0 68%),#ead9f8;box-shadow:0 3px 0 #c6a8e3;font-size:clamp(1.4rem,3.3vw,2.35rem);line-height:1;transition:transform .16s,background .16s}
+.card:hover:not(:disabled){transform:translateY(-3px);background-color:#e2c8f8}
+.card.open{background:#fff1f9;border-color:#ecbbd8;box-shadow:0 3px 0 #e7b4d0}
+.card.matched{background:#e4f7e9;border-color:#abd8bb;box-shadow:0 3px 0 #aad4b8}
+.card:disabled{cursor:default;opacity:1}
+.footer{margin-top:17px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#status{font-size:.9rem;margin:0}
+.reset{border:0;border-radius:12px;padding:9px 13px;background:#6738ac;color:white;font-weight:800;white-space:nowrap}
+.reset:hover{background:#502784}
+.finish{margin-top:16px;padding:13px 15px;background:#ffe7f3;border:1px solid #edbad8;border-radius:14px;color:#583450}
+.finish p{color:inherit}
+@media(max-width:820px){.shell{padding:18px 20px 29px}main{grid-template-columns:1fr;gap:22px;margin-top:22px}.scene{height:166px;margin-top:17px}.elephant{transform:translate(-50%,-50%) rotate(-7deg) scale(.77)}.game{padding:20px}.card{font-size:clamp(1.5rem,6vw,2.35rem);aspect-ratio:1.38}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><span class="mark" aria-hidden="true">♥</span> Ayça &amp; Necati</header>
+<main>
+<section class="intro">
+<span class="tag">Ayça’ya özel</span>
+<h1>İyi ki varsın,<br><em>Ayça!</em></h1>
+<p>Yıllardır süren dostluğumuzun bir de fili var. Necati senin için kartların arasına küçük bir sürpriz sakladı.</p>
+<div class="scene" aria-hidden="true"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="elephant"><div class="shadow"></div><div class="ear left"></div><div class="ear right"></div><div class="face"><i class="eye e1"></i><i class="eye e2"></i><i class="blush b1"></i><i class="blush b2"></i><div class="trunk"></div></div><span class="heart">♥</span></div></div>
+</section>
+<section class="game" aria-labelledby="game-title">
+<h2 id="game-title">Necati’nin Hafıza Oyunu</h2>
+<p>İkişer kart aç. Altı çifti bulunca sürpriz açılır.</p>
+<div class="stats"><span>Hamle <strong id="moves">0</strong></span><span>Çift <strong id="pairs">0 / 6</strong></span></div>
+<div class="grid" id="board" aria-label="Hafıza kartları"></div>
+<div class="footer"><p id="status" role="status">Bir kart seç.</p><button class="reset" id="reset" type="button">Yeniden oyna</button></div>
+<div class="finish" id="finish" hidden><strong>Ayça’ya küçük bir not 💌</strong><p>Yıllar geçse de aynı fil esprisine hâlâ gülebilmek çok güzel. İyi ki en yakın arkadaşlarımdan birisin. Nice yıllara, nice Necati’lere!</p></div>
+</section>
+</main>
+</div>
+<script>
+const symbols = [
+  ['🐘', 'Necati'], ['💜', 'Mor kalp'], ['🌼', 'Papatya'],
+  ['🧁', 'Kek'], ['☕', 'Kahve'], ['✨', 'Yıldızlar']
+];
+const board = document.querySelector('#board');
+const movesText = document.querySelector('#moves');
+const pairsText = document.querySelector('#pairs');
+const status = document.querySelector('#status');
+const finish = document.querySelector('#finish');
+let first, moves, pairs, timer;
+
+function updateScore() {
+  movesText.textContent = moves;
+  pairsText.textContent = pairs + ' / ' + symbols.length;
+}
+
+function cover(card) {
+  card.classList.remove('open');
+  card.textContent = '✦';
+  card.setAttribute('aria-label', card.dataset.position + '. kapalı kart');
+}
+
+function newGame() {
+  clearTimeout(timer);
+  timer = null;
+  first = null;
+  moves = 0;
+  pairs = 0;
+  finish.hidden = true;
+  status.textContent = 'Bir kart seç.';
+  updateScore();
+  const deck = [...symbols, ...symbols];
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  board.replaceChildren();
+  deck.forEach(([emoji, name], index) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'card';
+    card.dataset.position = index + 1;
+    card.dataset.name = name;
+    cover(card);
+    card.addEventListener('click', () => flip(card, emoji, name));
+    board.append(card);
+  });
+}
+
+function flip(card, emoji, name) {
+  if (timer !== null || card === first || card.disabled) return;
+  card.classList.add('open');
+  card.textContent = emoji;
+  card.setAttribute('aria-label', name);
+  if (!first) {
+    first = card;
+    status.textContent = name + ' açıldı. Bir kart daha seç.';
+    return;
+  }
+  const previous = first;
+  first = null;
+  moves++;
+  if (previous.dataset.name === name) {
+    pairs++;
+    for (const item of [previous, card]) {
+      item.classList.add('matched');
+      item.setAttribute('aria-label', name + ', eşleşti');
+      item.disabled = true;
+    }
+    finish.hidden = pairs !== symbols.length;
+    status.textContent = finish.hidden ? name + ' çifti bulundu!' : 'Tüm çiftleri buldun! 💜';
+    const nextCard = board.querySelector('button:not(:disabled)');
+    if (nextCard) nextCard.focus({preventScroll:true});
+    else document.querySelector('#reset').focus({preventScroll:true});
+  } else {
+    status.textContent = name + ' eşleşmedi. Kartlar kapanıyor.';
+    timer = setTimeout(() => {
+      cover(previous);
+      cover(card);
+      timer = null;
+      status.textContent = 'Yeni bir kart seç.';
+    }, 950);
+  }
+  updateScore();
+}
+document.querySelector('#reset').addEventListener('click', () => {
+  newGame();
+  board.firstElementChild.focus({preventScroll:true});
+});
+newGame();
+</script>
+</body>
+</html>
